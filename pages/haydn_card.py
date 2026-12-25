@@ -5,6 +5,8 @@ Context generator for the Haydn Info Card
 from pathlib import Path
 from datetime import datetime
 
+TABLE_URL = 'https://jsundram.github.io/haydn-info-card/'
+
 
 def get_context():
     card_root = Path('./external/haydn-info-card/output/')
@@ -18,4 +20,4 @@ def get_context():
     # If this barfs on the line above because the list is empty, you may need
     # to `git submodule update --init --recursive` to pull in haydn-info-card
 
-    return {'card': latest_card.name}
+    return {'card': latest_card.name, 'table': TABLE_URL}
